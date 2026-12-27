@@ -3,7 +3,8 @@ from opendbc.car import get_safety_config, structs
 from opendbc.car.chrysler.carcontroller import CarController
 from opendbc.car.chrysler.carstate import CarState
 from opendbc.car.chrysler.radar_interface import RadarInterface
-from opendbc.car.chrysler.values import CAR, CUSW_CARS, RAM_HD, RAM_DT, RAM_CARS, ChryslerFlags, ChryslerSafetyFlags
+from opendbc.car.chrysler.values import CAR, CUSW_CARS, RAM_HD, RAM_DT, RAM_CARS, ChryslerFlags, ChryslerSafetyFlags, \
+  HIGHER_MIN_STEER_SPEED_DISENGAGE
 from opendbc.car.interfaces import CarInterfaceBase
 
 
@@ -80,6 +81,10 @@ class CarInterface(CarInterfaceBase):
       # TODO: allow these cars to steer down to 13 m/s if already engaged.
       # TODO: Durango 2020 may be able to steer to zero once above 38 kph
       ret.minSteerSpeed = 17.5  # m/s 17 on the way up, 13 on the way down once engaged.
+      if candidate == CAR.JEEP_GRAND_CHEROKEE_2019:
+        # controlsd keeps latActive while vEgo > minSteerSpeed, so use the disengage threshold.
+        # Engage remains 17.5 m/s in the carcontroller.
+        ret.minSteerSpeed = HIGHER_MIN_STEER_SPEED_DISENGAGE
 
     ret.centerToFront = ret.wheelbase * 0.44
     if (0x62cc033 if candidate in CUSW_CARS else 0x2d0) in fingerprint[0]:

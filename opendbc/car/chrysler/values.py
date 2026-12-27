@@ -20,6 +20,11 @@ class ChryslerFlags(IntFlag):
   HAS_BSM = 2  # blind spot monitoring
 
 
+# 2019 Grand Cherokee: 17.5 m/s to engage LKAS, 13 m/s to disengage once engaged
+HIGHER_MIN_STEER_SPEED_ENGAGE = 17.5  # m/s
+HIGHER_MIN_STEER_SPEED_DISENGAGE = 13.0  # m/s
+
+
 @dataclass
 class ChryslerCarDocs(CarDocs):
   package: str = "Adaptive Cruise Control (ACC)"
